@@ -1,0 +1,53 @@
+Q1: Conceptual
+In Python, dictionaries are implemented using a hash table, which allows very fast access to data.
+Why Average Case is O(1)
+When a key is inserted into a dictionary:
+Python calculates the hash of the key.
+The hash value determines the index where the value should be stored.
+The value is retrieved directly using this index. Since the dictionary does not need to scan through elements, the operation is usually constant time.
+When Worst Case Becomes O(n)
+In rare situations, multiple keys can produce the same hash value, which causes a collision. When collisions happen, Python must check multiple entries to find the correct key. If many collisions occur, the dictionary may need to scan multiple items, which leads to O(n) time complexity in the worst case.
+However, Python's hashing algorithm is designed to reduce collisions, so this situation is uncommon. Hash Function for Integers vs Strings
+For integers, Python usually uses the integer value itself as the hash value, so computing the hash is very fast. For strings, Python calculates the hash based on the characters in the string. It combines the character values using a hashing formula so that different strings usually produce different hash values. Because of this hashing process, dictionaries can efficiently store both numbers and text as keys.
+
+Q2: Coding Problem — Group Anagrams
+Two words are considered anagrams if they contain the same letters in a different order.
+For example: "eat", "tea", and "ate" are anagrams.
+
+Example-
+words = ['eat', 'tea', 'tan', 'ate', 'nat', 'bat']
+print(group_anagrams(words))
+
+Output-
+{
+ 'aet': ['eat', 'tea', 'ate'],
+ 'ant': ['tan', 'nat'],
+ 'abt': ['bat']
+}
+
+Q3: Debug and Fix the Code
+Bug 1: KeyError
+
+When a character appears for the first time, the key does not exist in the dictionary yet.
+Trying to increment it directly causes a KeyError.
+
+This can be fixed by using .get() with a default value.
+
+Bug 2: Incorrect Return Value
+
+The sorted() function returns only the keys, not the (key, value) pairs.
+The expected result should include both the character and its count.
+
+
+Corrected code-
+def char_freq(text):
+    
+    freq = {}
+
+    for char in text:
+        freq[char] = freq.get(char, 0) + 1
+
+    sorted_freq = sorted(freq.items(), key=lambda x: x[1], reverse=True)
+
+    return sorted_freq
+
